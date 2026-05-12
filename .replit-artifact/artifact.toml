@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PGM DIGITAL Wallet"
+version = "1.0.0"
+id = "artifacts/pgm-digital"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23086
+
+[services.development]
+run = "pnpm --filter @workspace/pgm-digital run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pgm-digital", "run", "build" ]
+publicDir = "artifacts/pgm-digital/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23086"
+BASE_PATH = "/"
